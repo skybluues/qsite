@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts')).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+function formatDate(date: Date) {
+	return date.toLocaleDateString('en-US', {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+	});
+}
+---
+
+<BaseLayout title="Blog · skybluues" description="Blog posts">
+	<h1 class="page-title">Blog</h1>
+	<p class="page-lead">Notes on building software and shipping side projects.</p>
+
+	<ul class="item-list">
+		{
+			posts.map((post) => (
+				<li class="item">
+					<h2 class="item-title">
+						<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+					</h2>
+					<p class="item-meta">
+						<time datetime={post.data.date.toISOString()}>
+							{formatDate(post.data.date)}
+						</time>
+					</p>
+					<p class="item-desc">{post.data.description}</p>
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>

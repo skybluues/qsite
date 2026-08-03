@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Projects · skybluues" description="Selected projects">
+	<h1 class="page-title">Projects</h1>
+	<p class="page-lead">Things I am building or have shipped. Titles open external links.</p>
+
+	<ul class="item-list">
+		{
+			projects.map((project) => (
+				<li class="item">
+					<h2 class="item-title">
+						<a href={project.data.url} rel="noopener noreferrer">
+							{project.data.title}
+						</a>
+					</h2>
+					<p class="item-desc">{project.data.description}</p>
+					{project.data.tags.length > 0 && (
+						<ul class="tags">
+							{project.data.tags.map((tag) => (
+								<li>{tag}</li>
+							))}
+						</ul>
+					)}
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>

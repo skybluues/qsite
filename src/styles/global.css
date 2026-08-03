@@ -1,0 +1,263 @@
+:root {
+	--bg: #e8f1f6;
+	--bg-accent: #d4e4ee;
+	--surface: rgba(255, 255, 255, 0.55);
+	--ink: #1a2b36;
+	--ink-muted: #4a6270;
+	--line: rgba(26, 43, 54, 0.12);
+	--link: #1f5f7a;
+	--link-hover: #0f3d52;
+	--max: 40rem;
+	--font-sans: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+	--font-display: "Fraunces", "Noto Serif SC", serif;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	color-scheme: light;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: var(--font-sans);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+	color: var(--ink);
+	background:
+		radial-gradient(1200px 600px at 10% -10%, #f7fbfd 0%, transparent 55%),
+		radial-gradient(900px 500px at 100% 0%, var(--bg-accent) 0%, transparent 50%),
+		var(--bg);
+}
+
+a {
+	color: var(--link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	transition: color 0.15s ease;
+}
+
+a:hover {
+	color: var(--link-hover);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.wrap {
+	width: min(100% - 2rem, calc(var(--max) + 8rem));
+	margin-inline: auto;
+}
+
+.site-header {
+	padding: 1.25rem 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.brand {
+	font-family: var(--font-display);
+	font-size: 1.125rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.brand:hover {
+	color: var(--ink);
+}
+
+.nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 1.25rem;
+	font-size: 0.95rem;
+}
+
+.nav a {
+	color: var(--ink-muted);
+	text-decoration: none;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+	color: var(--ink);
+}
+
+.site-main {
+	padding: 2.5rem 0 4rem;
+}
+
+.site-footer {
+	padding: 1.5rem 0 2.5rem;
+	border-top: 1px solid var(--line);
+	color: var(--ink-muted);
+	font-size: 0.875rem;
+}
+
+.hero {
+	margin-bottom: 2.5rem;
+}
+
+.hero-brand {
+	margin: 0 0 0.75rem;
+	font-family: var(--font-display);
+	font-size: clamp(2.75rem, 8vw, 4.25rem);
+	font-weight: 600;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+}
+
+.hero-tagline {
+	margin: 0;
+	font-size: 1.125rem;
+	color: var(--ink-muted);
+}
+
+.prose {
+	max-width: var(--max);
+}
+
+.prose > :first-child {
+	margin-top: 0;
+}
+
+.prose > :last-child {
+	margin-bottom: 0;
+}
+
+.prose h2 {
+	margin-top: 2rem;
+	font-family: var(--font-display);
+	font-size: 1.35rem;
+	font-weight: 600;
+}
+
+.prose p {
+	margin: 0 0 1rem;
+}
+
+.section {
+	margin-top: 2.5rem;
+	max-width: var(--max);
+}
+
+.section-title {
+	margin: 0 0 0.75rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ink-muted);
+}
+
+.social-list,
+.page-links,
+.item-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.social-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.25rem;
+}
+
+.page-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.5rem;
+}
+
+.item-list {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.item {
+	padding-bottom: 1.5rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.item:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.item-title {
+	margin: 0 0 0.35rem;
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.item-title a {
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.item-title a:hover {
+	color: var(--link);
+}
+
+.item-meta {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	color: var(--ink-muted);
+}
+
+.item-desc {
+	margin: 0;
+	color: var(--ink-muted);
+}
+
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 0.75rem;
+	margin: 0.65rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.8rem;
+	color: var(--ink-muted);
+}
+
+.page-title {
+	margin: 0 0 0.5rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.75rem, 4vw, 2.25rem);
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.page-lead {
+	margin: 0 0 2rem;
+	color: var(--ink-muted);
+	max-width: var(--max);
+}
+
+.post-header {
+	margin-bottom: 2rem;
+	max-width: var(--max);
+}
+
+.post-header .page-title {
+	margin-bottom: 0.5rem;
+}
